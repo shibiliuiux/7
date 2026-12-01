@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Shibili P</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="./assets/images/photo.jpg?v=3">
+    <link rel="shortcut icon" type="image/jpeg" href="./assets/images/photo.jpg?v=3">
+    <link rel="apple-touch-icon" href="./assets/images/photo.jpg?v=3">
+
+    <!--
+    - custom css link
+  -->
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+    <!--
+    - google font link
+  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Prevent text selection and copy */
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Keep form inputs selectable for normal typing */
+        input,
+        textarea {
+            -webkit-user-select: auto;
+            -moz-user-select: auto;
+            -ms-user-select: auto;
+            user-select: auto;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            /* centers buttons horizontally */
+            align-items: center;
+            /* vertically aligns buttons if needed */
+            gap: 10px;
+            /* spacing between buttons */
+            margin-top: 10px;
+        }
+
+        #typingText {
+            font-size: 17px;
+            font-weight: 100;
+            white-space: nowrap;
+            border-right: 3px solid #333;
+            padding-right: 5px;
+            animation: cursorBlink 0.7s infinite;
+        }
+
+        @keyframes cursorBlink {
+
+            0%,
+            50% {
+                border-color: transparent;
+            }
+
+            51%,
+            100% {
+                border-color: #333;
+            }
+        }
+
+        #preloader {
+            transition: opacity 0.6s ease;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loaderouter {
+            display: flex;
+            gap: 20px;
+            flex-direction: row;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .smcard-loader {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            background: #e0e0e0;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        .smcard-loader .content {
+            flex: 1;
+        }
+
+        .line {
+            height: 14px;
+            border-radius: 6px;
+            background: #e0e0e0;
+            margin: 6px 0;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        .line.short {
+            width: 40%;
+        }
+
+        .line.medium {
+            width: 60%;
+        }
+
+        .line.long {
+            width: 80%;
+        }
+
+        @keyframes pulse {
+            0% {
+                background-color: #e0e0e0;
+            }
+
+            50% {
+                background-color: #f0f0f0;
+            }
+
+            100% {
+                background-color: #e0e0e0;
+            }
+        }
+
+        /* loader 2*/
+
+        .card-loader {
+            width: 260px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .full_image {
+            width: 100%;
+            height: 150px;
+            background: #e0e0e0;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        .card-loader-content {
+            padding: 12px;
+        }
+
+        .project-img.story-vertical {
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="preloader">
+
+        <div class="loaderouter">
+            <div class="smcard-loader">
+                <div class="image"></div>
+                <div class="content">
+                    <div class="line short"></div>
+                    <div class="line long"></div>
+                    <div class="line medium"></div>
+                </div>
+            </div>
+            <div class="card-loader">
+                <div class="full_image"></div>
+                <div class="card-loader-content">
+                    <div class="line long"></div>
+                    <div class="line short"></div>
+                    <div class="line medium"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--
+    - #MAIN
+  -->
+
+    <main>
+
+        <!--
+      - #SIDEBAR
+    -->
+
+        <aside class="sidebar" data-sidebar>
+
+            <div class="sidebar-info">
+
+                <figure class="avatar-box">
+                    <img src="./assets/images/photo.jpg" alt="Mohammed Shibili P" width="80"
+                        style="border-radius: 10px;">
+                </figure>
+
+                <div class="info-content">
+                    <h1 class="name" title="Mohammed Shibili P">Mohammed Shibili P</h1>
+
+                    <p class="title" id="typingText"></p>
+
+                </div>
+
+                <button class="info_more-btn" data-sidebar-btn>
+                    <span>Show Contacts</span>
+
+                    <ion-icon name="chevron-down"></ion-icon>
+                </button>
+
+            </div>
+
+            <div class="sidebar-info_more">
+
+                <div class="separator"></div>
+
+                <ul class="contacts-list">
+
+                    <li class="contact-item">
+
+                        <div class="icon-box">
+                            <ion-icon name="mail-outline"></ion-icon>
+                        </div>
+
+                        <div class="contact-info">
+                            <p class="contact-title">Email</p>
+
+                            <a href="mailto:shibiliaicreator@gmail.com"
+                                class="contact-link">shibiliaicreator@gmail.com</a>
+                        </div>
+
+                    </li>
+
+                    <li class="contact-item">
+
+                        <div class="icon-box">
+                            <ion-icon name="phone-portrait-outline"></ion-icon>
+                        </div>
+
+                        <div class="contact-info">
+                            <p class="contact-title">Phone</p>
+
+                            <a href="tel:+919497440438" class="contact-link">+91 9497440438</a>
+                        </div>
+
+                    </li>
+
+                    <li class="contact-item">
+
+                        <div class="icon-box">
+                            <ion-icon name="calendar-outline"></ion-icon>
+                        </div>
+
+                        <div class="contact-info">
+                            <p class="contact-title">Birthday</p>
+
+                            <time datetime="1982-06-23">December 28, 2003</time>
+                        </div>
+
+                    </li>
+
+                    <li class="contact-item">
+
+                        <div class="icon-box">
+                            <ion-icon name="location-outline"></ion-icon>
+                        </div>
+
+                        <div class="contact-info">
+                            <p class="contact-title">Location</p>
+
+                            <address>Kottakkal, Kerala</address>
+                        </div>
+
+                    </li>
+
+                    <li class="contact-item">
+
+                        <div class="icon-box">
+                            <ion-icon name="globe-outline"></ion-icon>
+                        </div>
+
+                        <div class="contact-info">
+                            <p class="contact-title">Old Portfolio</p>
+
+                            <a href="https://shibiliuiux.github.io/0/" target="_blank"
+                                class="contact-link">shibiliuiux.github.io/0</a>
+                        </div>
+
+                    </li>
+
+                </ul>
+
+                <div class="separator"></div>
+
+                <ul class="social-list">
+
+                    <li class="social-item">
+                        <a href="https://www.linkedin.com/in/mohammed-shibili-p-b25477404/" target="_blank"
+                            class="social-link">
+                            <ion-icon name="logo-linkedin"></ion-icon>
+                        </a>
+                    </li>
+
+                    <li class="social-item">
+                        <a href="https://wa.me/919497440438" target="_blank" class="social-link">
+                            <ion-icon name="logo-whatsapp"></ion-icon>
+                        </a>
+                    </li>
+
+                    <li class="social-item">
+                        <a href="#" class="social-link" onclick="openInstagramModal(event)">
+                            <ion-icon name="logo-instagram"></ion-icon>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </aside>
+
+
+
+
+
+        <!--
+      - #main-content
+    -->
+
+        <div class="main-content">
+
+            <!--
+        - #NAVBAR
+      -->
+
+            <nav class="navbar">
+
+                <ul class="navbar-list">
+
+                    <li class="navbar-item">
+                        <button class="navbar-link  active" data-nav-link>About</button>
+                    </li>
+
+                    <li class="navbar-item">
+                        <button class="navbar-link" data-nav-link>Resume</button>
+                    </li>
+
+                    <li class="navbar-item">
+                        <button class="navbar-link" data-nav-link>Portfolio</button>
+                    </li>
+
+
+
+                    <li class="navbar-item">
+                        <button class="navbar-link" data-nav-link>Contact</button>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+
+
+
+
+            <!--
+        - #ABOUT
+      -->
+
+            <article class="about  active" data-page="about">
+
+                <header>
+                    <h2 class="h2 article-title">About me</h2>
+                </header>
+
+                <section class="about-text">
+                    <p>
+                        Multi-skilled Web Developer, Front-End Developer and Currently working as a Front-End
+                        Designer, specializing in creating responsive, user-friendly, and visually engaging websites and
+                        digital interfaces. Experienced in designing and developing modern web interfaces using HTML,
+                        CSS,
+                        Bootstrap, JavaScript, and PHP, with a strong focus on clean UI/UX, responsive layouts,
+                        cross-browser compatibility, and smooth functionality across devices.
+                    </p>
+
+                    <p>
+                        Alongside web design and development, I have experience in Creative Poster Design and Social
+                        Media Management, particularly managing and maintaining Instagram accounts. Skilled in creating
+                        visually appealing promotional posters, social media creatives, and branded content while
+                        maintaining a consistent visual identity. Experienced in planning, creating, publishing, and
+                        managing Instagram content to maintain an active and engaging social media presence.
+                    </p>
+
+                    <p>
+                        Additionally, I have experience in Video Editing in mainly A to Z know the capcut and basic
+                        After Effects, creating
+                        engaging short-form videos for instagram accounts, advertisements, and social media content. I
+                        also
+                        handle basic in After Effects, with a focus on creative visual
+                        storytelling and brand consistency.
+                    </p>
+
+                </section>
+
+
+
+
+                <!--
+          - service
+        -->
+
+                <section class="service">
+
+                    <h3 class="h3 service-title">What i'm doing</h3>
+
+                    <ul class="service-list">
+
+                        <!-- Responsive Web Design -->
+                        <li class="service-item">
+                            <div class="service-icon-box">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgb(255,219,112)"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                                    <rect x="8" y="2" width="8" height="4" rx="1.2"></rect>
+                                    <path d="M12 10h4M12 14h4"></path>
+                                </svg>
+                            </div>
+                            <div class="service-content-box">
+                                <h4 class="h4 service-item-title">Responsive Web Design</h4>
+                                <p class="service-item-text">
+                                    Building clean and modern interfaces that work smoothly on all devices.
+                                </p>
+                            </div>
+                        </li>
+
+
+                        <!-- Web Development -->
+                        <li class="service-item">
+                            <div class="service-icon-box">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgb(255,219,112)"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M8 6l-6 6 6 6"></path>
+                                    <path d="M16 6l6 6-6 6"></path>
+                                    <path d="M10 4l4 16"></path>
+                                </svg>
+                            </div>
+                            <div class="service-content-box">
+                                <h4 class="h4 service-item-title">Web Development</h4>
+                                <p class="service-item-text">
+                                    Creating well-structured websites with strong attention to detail, usability, and
+                                    performance.
+                                </p>
+                            </div>
+                        </li>
+
+
+                        <!-- Website Maintenance -->
+                        <li class="service-item">
+                            <div class="service-icon-box">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgb(255,219,112)"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M4 12a8 8 0 0 1 1-4"></path>
+                                    <path d="M20 12a8 8 0 0 0-1-4"></path>
+                                    <path d="M4 12a8 8 0 0 0 1 4"></path>
+                                    <path d="M20 12a8 8 0 0 1-1 4"></path>
+                                </svg>
+                            </div>
+                            <div class="service-content-box">
+                                <h4 class="h4 service-item-title">Website Maintenance & Updates</h4>
+                                <p class="service-item-text">
+                                    Fixing bugs, updating content, improving UI/UX, and ensuring smooth functionality.
+                                </p>
+                            </div>
+                        </li>
+
+
+                        <!-- Hosting & Deployment -->
+                        <li class="service-item">
+                            <div class="service-icon-box">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgb(255,219,112)"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="5" width="18" height="12" rx="2"></rect>
+                                    <path d="M7 9h10M7 13h6"></path>
+                                </svg>
+                            </div>
+                            <div class="service-content-box">
+                                <h4 class="h4 service-item-title">Hosting & Deployment</h4>
+                                <p class="service-item-text">
+                                    cPanel configuration, and website deployment in cPanel.
+                                </p>
+                            </div>
+                        </li>
+
+
+                        <!-- Client Collaboration -->
+                        <li class="service-item">
+                            <div class="service-icon-box">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgb(255,219,112)"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="7.5" cy="8" r="2"></circle>
+                                    <circle cx="16.5" cy="8" r="2"></circle>
+                                    <path d="M4 18v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"></path>
+                                </svg>
+                            </div>
+                            <div class="service-content-box">
+                                <h4 class="h4 service-item-title">Client Collaboration</h4>
+                                <p class="service-item-text">
+                                    Understanding client requirements and delivering tailored website solutions.
+                                </p>
+                            </div>
+                        </li>
+
+
+                        <!-- Videography -->
+                        <li class="service-item">
+                            <div class="service-icon-box">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgb(255,219,112)"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="6" width="14" height="12" rx="2"></rect>
+                                    <path d="M16 10l6-3v10l-6-3z"></path>
+                                </svg>
+                            </div>
+                            <div class="service-content-box">
+                                <h4 class="h4 service-item-title">Videography</h4>
+                                <p class="service-item-text">
+                                    Capturing high-quality video content with a focus on clean visuals and engaging
+                                    storytelling.
+                                </p>
+                            </div>
+                        </li>
+
+
+                        <li class="service-item">
+                            <div class="service-icon-box">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgb(255,219,112)"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="6" width="14" height="12" rx="2"></rect>
+                                    <path d="M16 10l6-3v10l-6-3z"></path>
+                                </svg>
+                            </div>
+                            <div class="service-content-box">
+                                <h4 class="h4 service-item-title">Video Editing</h4>
+                                <p class="service-item-text">
+                                    Creating engaging short-form videos and reels, mainly in CapCut editing.
+                                </p>
+                            </div>
+                        </li>
+
+                        <li class="service-item">
+                            <div class="service-icon-box">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFDB70"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 8a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+                                    <path d="M20 21a8 8 0 10-16 0"></path>
+                                </svg>
+                            </div>
+
+                            <div class="service-content-box">
+                                <h4 class="h4 service-item-title">Social Media Handling</h4>
+                                <p class="service-item-text">
+                                    Creating, scheduling, and managing social media content to improve engagement and
+                                    brand presence.
+                                </p>
+                            </div>
+                        </li>
+
+                        <!-- Photoshop Design -->
+                        <li class="service-item">
+                            <div class="service-icon-box">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgb(255,219,112)"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="7" width="18" height="12" rx="2"></rect>
+                                    <path d="M7 11h10M7 15h7"></path>
+                                </svg>
+                            </div>
+                            <div class="service-content-box">
+                                <h4 class="h4 service-item-title">Photoshop Design</h4>
+                                <p class="service-item-text">
+                                    Creating visually appealing graphics, posters, social media content, and marketing
+                                    materials using Photoshop.
+                                </p>
+                            </div>
+                        </li>
+
+                        <!-- Figma Design -->
+                        <li class="service-item">
+                            <div class="service-icon-box">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgb(255,219,112)"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"></path>
+                                    <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"></path>
+                                    <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"></path>
+                                    <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"></path>
+                                    <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"></path>
+                                </svg>
+                            </div>
+                            <div class="service-content-box">
+                                <h4 class="h4 service-item-title">Figma Design</h4>
+                                <p class="service-item-text">
+                                    Creating modern UI/UX wireframes, interactive prototypes, and web designs using
+                                    Figma.
+                                </p>
+                            </div>
+                        </li>
+
+
+                        <!-- Product Design -->
+                        <li class="service-item">
+                            <div class="service-icon-box">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgb(255,219,112)"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                    <path d="M2 17l10 5 10-5"></path>
+                                    <path d="M2 12l10 5 10-5"></path>
+                                </svg>
+                            </div>
+                            <div class="service-content-box">
+                                <h4 class="h4 service-item-title">Product Design</h4>
+                                <p class="service-item-text">
+                                    Designing user-centric digital products, from concept to interactive prototypes and
+                                    visual solutions.
+                                </p>
+                            </div>
+                        </li>
+
+                        <!-- Project Management -->
+                        <li class="service-item">
+                            <div class="service-icon-box">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgb(255,219,112)"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                                    <path d="M8 9h8M8 13h8M8 17h5"></path>
+                                    <path d="M5.5 12.5l1.5 1.5 3-3"></path>
+                                </svg>
+                            </div>
+                            <div class="service-content-box">
+                                <h4 class="h4 service-item-title">Project Management</h4>
+                                <p class="service-item-text">
+                                    Planning, coordinating, and overseeing projects end-to-end with clear timelines and
+                                    delivery.
+                                </p>
+                            </div>
+                        </li>
+
+                    </ul>
+
+
+
+
+                </section>
+
+            </article>
+
+
+
+
+            <!--
+  - #RESUME
+-->
+            <article class="resume" data-page="resume">
+
+                <header>
+                    <h2 class="h2 article-title">Resume</h2>
+                </header>
+
+                <!-- ================= EXPERIENCE ================= -->
+                <section class="timeline">
+
+                    <div class="title-wrapper">
+                        <div class="icon-box">
+                            <ion-icon name="book-outline"></ion-icon>
+                        </div>
+                        <h3 class="h3">Experience</h3>
+                    </div>
+
+                    <ol class="timeline-list">
+
+                        <li class="timeline-item">
+                            <h4 class="h4 timeline-item-title">Front End Designer</h4>
+                            <span>2026- Present</span><br>
+
+                            <p class="timeline-text">
+                                <a href="https://vamoch.com/" target="_blank"
+                                    style="color: inherit; text-decoration: none; display: inline !important;">
+                                    Vamoch Creative Agency, Kochi, India
+                                </a><br><br> Currently working as a Front-End Designer, designing and developing
+                                responsive, user-friendly websites based on project requirements and business goals.
+                                Create modern web interfaces with clean UI/UX and implement responsive designs using
+                                HTML, CSS, Bootstrap, JavaScript, and PHP. Develop websites with modern and trending
+                                animations to create engaging and visually appealing user experiences. Manage website
+                                deployment through GitHub and cPanel. Additionally, design UI interfaces for
+                                Flutter-based mobile applications, focusing on clean, intuitive, and user-friendly
+                                experiences. Collaborate with team members to deliver high-quality websites and mobile
+                                application interfaces aligned with project requirements and brand identity.
+                            </p>
+                        </li>
+
+
+
+                    </ol>
+                </section>
+
+
+                <!-- ================= ACHIEVEMENTS ================= -->
+                <section class="timeline">
+
+                    <div class="title-wrapper">
+                        <div class="icon-box">
+                            <ion-icon name="trophy-outline"></ion-icon>
+                        </div>
+                        <h3 class="h3">Achievements</h3>
+                    </div>
+
+                    <ol class="timeline-list">
+
+
+                        <li class="timeline-item">
+                            <h4 class="h4 timeline-item-title">Certified UI UX Designing and developing Internship</h4>
+                            <span>2 months</span>
+                            <p class="timeline-text">
+                                Working on real-world projects and gaining hands-on experience in designing user
+                                interfaces, developing responsive websites, and implementing modern web design practices
+                                during internship at
+                                <a href="https://d5ndigital.com/" target="_blank"
+                                    style="color: inherit; text-decoration:none; display:inline !important;">
+                                    D5N Digital, Kottakkal, Kerala
+                                </a>.
+                            </p>
+                        </li>
+
+
+
+                    </ol>
+                </section>
+
+
+                <!-- ================= EDUCATION ================= -->
+                <section class="timeline">
+
+                    <div class="title-wrapper">
+                        <div class="icon-box">
+                            <ion-icon name="school-outline"></ion-icon>
+                        </div>
+                        <h3 class="h3">Education</h3>
+                    </div>
+
+                    <ol class="timeline-list">
+
+                        <li class="timeline-item">
+                            <h4 class="h4 timeline-item-title">B Com Finance</h4>
+                            <span>2021 — 2024</span>
+                            <p class="timeline-text">
+                                Successfully completed Bcom Finance with First Class at
+                                <a href="https://www.kottakkalfarookcollege.edu.in/" target="_blank"
+                                    style="color: inherit; text-decoration:none; display:inline !important;">
+                                    Kottakkal Farook Arts and Science College
+                                </a>, University of Calicut.
+                            </p>
+                        </li>
+
+                        <li class="timeline-item">
+                            <h4 class="h4 timeline-item-title">OTHM</h4>
+                            <span>Jul 2025 – Jun 2026</span>
+                            <p class="timeline-text">
+                                Successfully completed studies in Level 7 Strategic Management and Leadership, Business
+                                Statistics at
+                                <a href="https://othm.org.uk/" target="_blank"
+                                    style="color: inherit; text-decoration:none; display:inline !important;">
+                                    OTHM Qualifications United Kingdom
+                                </a>.
+                            </p>
+                        </li>
+
+                        <li class="timeline-item">
+                            <h4 class="h4 timeline-item-title">PAQ</h4>
+                            <span>Jul 2024 – Feb 2025</span>
+                            <p class="timeline-text">
+                                Successfully completed studies in Higher National Diploma, Advance Diploma in Business
+                                Management at
+                                <a href="https://paq-uk.com/" target="_blank"
+                                    style="color: inherit; text-decoration:none; display:inline !important;">
+                                    Professional Awarding Qualifications United Kingdom
+                                </a>.
+                            </p>
+                        </li>
+
+                        <li class="timeline-item">
+                            <h4 class="h4 timeline-item-title">Advanced Diploma in UI UX Designing</h4>
+                            <span>Jun 2025 – Dec 2025</span>
+                            <p class="timeline-text">
+                                Successfully completed studies in UI/UX Design in
+                                <a href="https://skilzhub.org/" target="_blank"
+                                    style="color: inherit; text-decoration:none; display:inline !important;">
+                                    Skilzhub, Malappuram, Kerala
+                                </a>.
+                            </p>
+                        </li>
+
+                        <li class="timeline-item">
+                            <h4 class="h4 timeline-item-title">Advanced Diploma in Digital Marketing</h4>
+                            <span>Jun 2024 – Sep 2024</span>
+                            <p class="timeline-text">
+                                Successfully completed studies in Digital marketing at
+                                <a href="https://digimarkacademy.com/" target="_blank"
+                                    style="color: inherit; text-decoration:none; display:inline !important;">
+                                    Digimark Academy, Kochi
+                                </a>.
+                            </p>
+                        </li>
+
+                        <li class="timeline-item">
+                            <h4 class="h4 timeline-item-title">Higher Secondary Education</h4>
+                            <span>2019 — 2021</span>
+                        </li>
+
+                    </ol>
+                </section>
+
+
+                <!-- ================= SKILLS ================= -->
+                <section class="skill">
+
+                    <h3 class="h3 skills-title">My skills</h3>
+                    <ul class="skills-list content-card">
+
+                        <li class="skills-item">
+                            <div class="title-wrapper">
+                                <h5 class="h5">Web Development</h5>
+                                <data value="80">80%</data>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" style="width: 80%;"></div>
+                            </div>
+                        </li>
+
+                        <li class="skills-item">
+                            <div class="title-wrapper">
+                                <h5 class="h5">Videography & Video Editing</h5>
+                                <data value="70">75%</data>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" style="width: 75%;"></div>
+                            </div>
+                        </li>
+
+                        <li class="skills-item">
+                            <div class="title-wrapper">
+                                <h5 class="h5">Project Management</h5>
+                                <data value="70">70%</data>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" style="width: 70%;"></div>
+                            </div>
+                        </li>
+
+                        <li class="skills-item">
+                            <div class="title-wrapper">
+                                <h5 class="h5">Content Creation</h5>
+                                <data value="60">75%</data>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" style="width: 75%;"></div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </section>
+
+            </article>
+
+
+
+            <!-- ===========================
+    PORTFOLIO SECTION
+=========================== -->
+
+            <article class="portfolio" data-page="portfolio">
+
+                <header>
+                    <h2 class="h2 article-title">Portfolio</h2>
+                </header>
+
+                <section class="projects">
+
+                    <!-- FILTER BUTTONS -->
+                    <ul class="filter-list">
+
+                        <li class="filter-item"><button class="active" data-filter-btn>All</button></li>
+                        <li class="filter-item"><button data-filter-btn>Web development</button></li>
+                        <li class="filter-item"><button data-filter-btn>Web design</button></li>
+                        <li class="filter-item"><button data-filter-btn>Creative Poster</button></li>
+                        <li class="filter-item"><button data-filter-btn>Editing</button></li>
+                        <li class="filter-item"><button data-filter-btn>UI UX</button></li>
+                        <li class="filter-item"><button data-filter-btn>Social Media Handling</button></li>
+
+                    </ul>
+
+                    <!-- SELECT DROPDOWN -->
+                    <div class="filter-select-box">
+                        <button class="filter-select" data-select>
+                            <div class="select-value" data-selecct-value>Select category</div>
+                            <div class="select-icon"><ion-icon name="chevron-down"></ion-icon></div>
+                        </button>
+
+                        <ul class="select-list">
+                            <li class="select-item"><button data-select-item>All</button></li>
+                            <li class="select-item"><button data-select-item>Web development</button></li>
+                            <li class="select-item"><button data-select-item>Web design</button></li>
+                            <li class="select-item"><button data-select-item>Creative Poster</button></li>
+                            <li class="select-item"><button data-select-item>Editing</button></li>
+                            <li class="select-item"><button data-select-item>UI UX</button></li>
+                            <li class="select-item"><button data-select-item>Social Media Handling</button></li>
+
+                        </ul>
+                    </div>
+
+                    <!-- PROJECT LIST -->
+                    <ul class="project-list">
+
+                        <!-- Existing Projects -->
+                        <li class="project-item active" data-filter-item data-category="web development">
+                            <a href="https://cipherholiday.com/">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/Web Development/web 1.png" alt="Travela-Home"
+                                        loading="lazy">
+                                </figure>
+                                <h3 class="project-title">Travela-Home</h3>
+                                <p class="project-category">Web development</p>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="web development">
+                            <a href="https://bitnium.ai/" target="_blank">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/Web Development/web 2.png" alt="Bitnium AI"
+                                        loading="lazy">
+                                </figure>
+                                <h3 class="project-title">Bitnium AI</h3>
+                                <p class="project-category">Web Development</p>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="web development">
+                            <a href="https://bitsforest.com/" target="_blank">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/Web Development/web 3.png" alt="Bits Forest"
+                                        loading="lazy">
+                                </figure>
+                                <h3 class="project-title">Bits Forest</h3>
+                                <p class="project-category">Web Development</p>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="web development">
+                            <a href="https://bitnium.org/" target="_blank">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/Web Development/web 5.png" alt="Bitnium org"
+                                        loading="lazy">
+                                </figure>
+                                <h3 class="project-title">Bitnium org</h3>
+                                <p class="project-category">Web Development</p>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="web development">
+                            <a href="https://ciphercafe.org/" target="_blank">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/Web Development/web 4.png" alt="Cipher Cafe"
+                                        loading="lazy">
+                                </figure>
+                                <h3 class="project-title">Cipher Cafe</h3>
+                                <p class="project-category">Web Development</p>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="web design">
+                            <a href="https://www.figma.com/design/Gytco9UruPOvRIhmR6OUNL/Noviindus-website-redesign--Mohammed-Shibili.-P?node-id=0-1&t=sXy0hLbqJsEStepZ-1"
+                                target="_blank">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/Web Development/Web design.png" alt="Noviindus Redesign"
+                                        loading="lazy">
+                                </figure>
+                                <h3 class="project-title">Noviindus Redesign</h3>
+                                <p class="project-category">Web design</p>
+                            </a>
+                        </li>
+
+
+
+                        <!-- NEW CATEGORY — SOCIAL MEDIA HANDLING -->
+                        <li class="project-item active" data-filter-item data-category="social media handling">
+                            <a href="https://www.instagram.com/vamoch.creative.agency?igsi=ejJmZ2xzYWptancx"
+                                target="_blank">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/editing/vamoch111.PNG" alt="Vamoch Creative Agency"
+                                        loading="lazy">
+                                </figure>
+                                <h3 class="project-title">Vamoch Creative Agency</h3>
+                                <p class="project-category">Social Media Handling</p>
+                            </a>
+                        </li>
+
+
+                        <!-- CATEGORY — EDITING -->
+                        <li class="project-item active" data-filter-item data-category="editing">
+                            <a href="https://www.instagram.com/share/BAqUS0L_U1" target="_blank"
+                                rel="noopener noreferrer">
+                                <figure class="project-img story-vertical">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/editing/reel-1-thumb.jpg" alt="Editing Reel"
+                                        loading="lazy">
+                                </figure>
+                                <p class="project-category">Editing</p>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="editing">
+                            <a href="https://www.instagram.com/share/BAdCpKyrAJ" target="_blank"
+                                rel="noopener noreferrer">
+                                <figure class="project-img story-vertical">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/editing/reel-2-thumb.jpg" alt="Editing Reel"
+                                        loading="lazy">
+                                </figure>
+                                <p class="project-category">Editing</p>
+                            </a>
+                        </li>
+
+                        <!-- NEW CATEGORY — CREATIVE POSTER -->
+                        <li class="project-item active" data-filter-item data-category="creative poster">
+                            <a href="javascript:void(0)"
+                                onclick="openPosterModal('./assets/images/creative poster/q6-vishu.jpg', '')">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/creative poster/q6-vishu.jpg" alt="Creative Poster"
+                                        loading="lazy">
+                                </figure>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="creative poster">
+                            <a href="javascript:void(0)"
+                                onclick="openPosterModal('./assets/images/creative poster/poster 2.jpeg', '')">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/creative poster/poster 2.jpeg" alt="Creative Poster"
+                                        loading="lazy">
+                                </figure>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="creative poster">
+                            <a href="javascript:void(0)"
+                                onclick="openPosterModal('./assets/images/creative poster/poster 3.jpeg', '')">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/creative poster/poster 3.jpeg" alt="Creative Poster"
+                                        loading="lazy">
+                                </figure>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="creative poster">
+                            <a href="javascript:void(0)"
+                                onclick="openPosterModal('./assets/images/creative poster/poster 4.jpeg', '')">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/creative poster/poster 4.jpeg" alt="Creative Poster"
+                                        loading="lazy">
+                                </figure>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="creative poster">
+                            <a href="javascript:void(0)"
+                                onclick="openPosterModal(['./assets/images/creative poster/poster 5 (1).jpeg', './assets/images/creative poster/poster 5 (2).jpeg'], '')">
+                                <figure class="project-img" style="position:relative;">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <span
+                                        style="position:absolute; top:10px; right:10px; background:rgba(0,0,0,0.75); color:#FFDB70; padding:4px 8px; border-radius:6px; font-size:11px; z-index:2; font-weight:600; backdrop-filter:blur(4px);">2
+                                        Photos</span>
+                                    <img src="./assets/images/creative poster/poster 5 (1).jpeg" alt="Creative Poster"
+                                        loading="lazy">
+                                </figure>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="creative poster">
+                            <a href="javascript:void(0)"
+                                onclick="openPosterModal('./assets/images/creative poster/securefin.jpg', '')">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/creative poster/securefin.jpg" alt="Creative Poster"
+                                        loading="lazy">
+                                </figure>
+                            </a>
+                        </li>
+
+                        <!-- CATEGORY — UI UX -->
+                        <li class="project-item active" data-filter-item data-category="ui ux">
+                            <a href="https://www.figma.com/proto/biampHetVjKcMZPqDsJdT7/new-cipher-eats?node-id=1-2&t=Brl95KUr8EHnFTa9-1"
+                                target="_blank">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/ux ui/Cipher Eats.png" alt="Cipher Eats" loading="lazy">
+                                </figure>
+                                <h3 class="project-title">Cipher Eats</h3>
+                                <p class="project-category">Ui Design (Full App With Prototype)</p>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="ui ux">
+                            <a href="https://www.figma.com/proto/nTa2MmjyS44U3yREtkyn4Y/Help-Up---Mohammed-Shibili-P?node-id=6-1830&viewport=-5158%2C-1238%2C0.16&t=hU2eEnAmkMxSy1o2-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=6%3A4231&show-proto-sidebar=1&page-id=0%3A1"
+                                target="_blank">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/ux ui/Mockup 7.jpg" alt="Help Up" loading="lazy">
+                                </figure>
+                                <h3 class="project-title">Help Up</h3>
+                                <p class="project-category">Ui Design (Full App With Prototype)</p>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="ui ux">
+                            <a href="https://www.figma.com/design/Kya32H8lzFpdQKy4xSwFcP/ideogfx---Mohammed-Shibili-P-Taxi-Booking-App-UI-Design?node-id=0-16&t=z8zwtc2kysrUnuQp-1"
+                                target="_blank">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/ux ui/Mockup 2.png" alt="Easy Ride" loading="lazy">
+                                </figure>
+                                <h3 class="project-title">Easy Ride</h3>
+                                <p class="project-category">Ui Design (Splash Screen)</p>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="ui ux">
+                            <a href="https://shibiliuiux.github.io/0/smart-hospital.html" target="_blank">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/ux ui/Smart Hospital.png" alt="Smart Hospital"
+                                        loading="lazy">
+                                </figure>
+                                <h3 class="project-title">Smart Hospital</h3>
+                                <p class="project-category">Product Design(Ux)</p>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="ui ux">
+                            <a href="https://shibiliuiux.github.io/0/cyber.html" target="_blank">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/ux ui/Cyber Safe.png" alt="Cyber Safe" loading="lazy">
+                                </figure>
+                                <h3 class="project-title">Cyber Safe</h3>
+                                <p class="project-category">Product Design(Ux)</p>
+                            </a>
+                        </li>
+
+                        <li class="project-item active" data-filter-item data-category="ui ux">
+                            <a href="https://shibiliuiux.github.io/0/track-my-spend.html" target="_blank">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+                                    <img src="./assets/images/ux ui/Track My Spend.png" alt="Track My Spend"
+                                        loading="lazy">
+                                </figure>
+                                <h3 class="project-title">Track My Spend</h3>
+                                <p class="project-category">Product Design(Ux)</p>
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </section>
+            </article>
+
+
+
+
+
+
+
+
+
+            <!--
+        - #CONTACT
+      -->
+
+            <article class="contact" data-page="contact">
+
+                <header>
+                    <h2 class="h2 article-title">Contact</h2>
+                </header>
+
+                <section class="mapbox" data-mapbox>
+                    <figure>
+                        <iframe
+                            src="https://maps.google.com/maps?q=Changuvetty%20Kottakkal%20Malappuram%20Kerala&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                            width="400" height="300" loading="lazy"></iframe>
+                    </figure>
+                </section>
+
+
+
+                <section class="contact-form">
+
+                    <h3 class="h3 form-title">Contact Form</h3>
+
+                    <form class="form" action="mailto:shibiliaicreator@gmail.com" method="POST" enctype="text/plain"
+                        data-form id="contactForm" onsubmit="sendEmail(event)">
+
+                        <div class="input-wrapper">
+                            <input type="text" name="fullname" class="form-input" placeholder="Full name" required
+                                data-form-input>
+                            <input type="email" name="email" class="form-input" placeholder="Email address" required
+                                data-form-input>
+                        </div>
+
+                        <textarea name="message" class="form-input" placeholder="Your Message" required
+                            data-form-input></textarea>
+
+                        <div
+                            style="margin-top: 10px; display: flex; gap: 10px; justify-content: center; align-items: center;">
+                            <div class="button-group">
+                                <button type="button" class="form-btn" onclick="sendWhatsApp()">
+                                    <ion-icon name="logo-whatsapp"></ion-icon>
+                                    <span>Send via WhatsApp</span>
+                                </button>
+
+                                <button type="submit" class="form-btn" data-form-btn disabled>
+                                    <ion-icon name="mail-outline"></ion-icon>
+                                    <span>Send via Email</span>
+                                </button>
+                            </div>
+
+                        </div>
+
+
+                    </form>
+
+                </section>
+
+
+
+
+
+
+
+            </article>
+
+        </div>
+
+    </main>
+
+
+
+
+
+
+    <!--
+    - custom js link
+  -->
+    <!--
+    - custom js link
+  -->
+    <script src="./assets/js/script.js"></script>
+
+    <!--
+    - ionicon link
+  -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <!-- Success Popup -->
+    <div id="successPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+    background: rgba(0,0,0,0.75); justify-content:center; align-items:center; z-index:1000;">
+        <div style="background:#1e1e1e; color:#fff; padding:30px; border-radius:12px; max-width:400px; width:90%; 
+                text-align:center; box-shadow:0 0 15px rgba(0,0,0,0.5);">
+            <h3 style="margin-bottom:10px; color:#FFD369;">Message Sent!</h3>
+            <p>Thank you for contacting me. I will get back to you soon.</p>
+            <button onclick="closePopup()" style="margin-top:15px; padding:8px 20px; border:none; 
+              background:#FFD369; color:#000; border-radius:6px; cursor:pointer;">Close</button>
+        </div>
+    </div>
+
+    <!-- Instagram Selection Modal -->
+    <div id="instagramModal" onclick="if(event.target === this) closeInstagramModal()" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+    background: rgba(0,0,0,0.75); justify-content:center; align-items:center; z-index:1000;">
+        <div style="background:#1e1e1f; border:1px solid #383838; color:#fff; padding:28px 24px; border-radius:14px; max-width:360px; width:90%; 
+                text-align:center; box-shadow:0 8px 24px rgba(0,0,0,0.5); position:relative;">
+
+            <button onclick="closeInstagramModal()"
+                style="position:absolute; top:12px; right:15px; background:transparent; border:none; color:#a0a0a0; font-size:20px; cursor:pointer;">
+                <ion-icon name="close-outline"></ion-icon>
+            </button>
+
+            <h3 style="margin-bottom:6px; color:#FFDB70; font-size:18px; font-weight:600;">Select Instagram Profile</h3>
+            <p style="color:#a0a0a0; font-size:13px; margin-bottom:18px;">Choose an account to visit:</p>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <a href="https://www.instagram.com/shibilipalakkal_?igsi=YW5nM2RyajFjY3Bp" target="_blank"
+                    onclick="closeInstagramModal()"
+                    style="display:flex; align-items:center; justify-content:center; gap:8px; padding:11px 16px; background:#282829; border:1px solid #383838; color:#e0e0e0; text-decoration:none; border-radius:8px; font-weight:500; font-size:14px;">
+                    <ion-icon name="logo-instagram" style="font-size:16px; color:#FFDB70;"></ion-icon>
+                    <span>@shibilipalakkal_</span>
+                </a>
+
+                <a href="https://www.instagram.com/shiibilii_?igsi=Yzkwb2VobjZncmR5" target="_blank"
+                    onclick="closeInstagramModal()"
+                    style="display:flex; align-items:center; justify-content:center; gap:8px; padding:11px 16px; background:#282829; border:1px solid #383838; color:#e0e0e0; text-decoration:none; border-radius:8px; font-weight:500; font-size:14px;">
+                    <ion-icon name="logo-instagram" style="font-size:16px; color:#FFDB70;"></ion-icon>
+                    <span>@shiibilii_</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Poster Lightbox Modal -->
+    <div id="posterModal" onclick="if(event.target === this) closePosterModal()"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+    background: rgba(0,0,0,0.88); justify-content:center; align-items:center; z-index:1000; backdrop-filter: blur(5px);">
+
+        <div
+            style="position:relative; max-width:92vw; max-height:92vh; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+
+            <!-- Close Button -->
+            <button onclick="closePosterModal()"
+                style="position:absolute; top:-40px; right:0; background:transparent; border:none; color:#fff; font-size:28px; cursor:pointer; z-index:1001;">
+                <ion-icon name="close-outline"></ion-icon>
+            </button>
+
+            <!-- Image Container -->
+            <div id="posterImageContainer"
+                style="position:relative; display:flex; align-items:center; justify-content:center;">
+                <img id="posterModalImg" src="" alt="Poster Preview"
+                    onclick="event.stopPropagation(); if(currentPosterImages.length > 1) nextPosterImage();"
+                    style="max-width:85vw; max-height:78vh; object-fit:contain; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.8); transition: opacity 0.2s ease; cursor:pointer;">
+
+                <!-- Prev Button -->
+                <button id="posterPrevBtn" onclick="event.stopPropagation(); prevPosterImage()"
+                    style="display:none; position:absolute; left:10px; background:rgba(30,30,30,0.85); border:1px solid #555; color:#FFDB70; font-size:24px; width:48px; height:48px; border-radius:50%; cursor:pointer; align-items:center; justify-content:center; backdrop-filter:blur(6px); z-index:1002; transition:transform 0.2s, background 0.2s;">
+                    <ion-icon name="chevron-back-outline"></ion-icon>
+                </button>
+
+                <!-- Next Button -->
+                <button id="posterNextBtn" onclick="event.stopPropagation(); nextPosterImage()"
+                    style="display:none; position:absolute; right:10px; background:rgba(30,30,30,0.85); border:1px solid #555; color:#FFDB70; font-size:24px; width:48px; height:48px; border-radius:50%; cursor:pointer; align-items:center; justify-content:center; backdrop-filter:blur(6px); z-index:1002; transition:transform 0.2s, background 0.2s;">
+                    <ion-icon name="chevron-forward-outline"></ion-icon>
+                </button>
+            </div>
+
+            <!-- Title & Counter -->
+            <div style="margin-top:12px; text-align:center; color:#fff;">
+                <h4 id="posterModalTitle" style="color:#FFDB70; font-size:16px; font-weight:600; margin-bottom:4px;">
+                </h4>
+                <div id="posterModalCounter" style="color:#a0a0a0; font-size:13px; display:none;"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let currentPosterImages = [];
+        let currentPosterIndex = 0;
+        let posterTouchStartX = 0;
+        let posterTouchEndX = 0;
+
+        function openPosterModal(images, title) {
+            currentPosterImages = Array.isArray(images) ? images : [images];
+            currentPosterIndex = 0;
+            document.getElementById('posterModalTitle').innerText = title || '';
+            updatePosterModalView();
+            document.getElementById('posterModal').style.display = 'flex';
+        }
+
+        function closePosterModal() {
+            document.getElementById('posterModal').style.display = 'none';
+        }
+
+        function updatePosterModalView() {
+            const imgEl = document.getElementById('posterModalImg');
+            const prevBtn = document.getElementById('posterPrevBtn');
+            const nextBtn = document.getElementById('posterNextBtn');
+            const counter = document.getElementById('posterModalCounter');
+            const titleEl = document.getElementById('posterModalTitle');
+
+            if (titleEl) {
+                titleEl.style.display = titleEl.innerText ? 'block' : 'none';
+            }
+
+            imgEl.style.opacity = '0.3';
+            setTimeout(() => {
+                imgEl.src = currentPosterImages[currentPosterIndex];
+                imgEl.style.opacity = '1';
+            }, 100);
+
+            if (currentPosterImages.length > 1) {
+                prevBtn.style.display = 'flex';
+                nextBtn.style.display = 'flex';
+                if (counter) {
+                    counter.innerText = `${currentPosterIndex + 1} / ${currentPosterImages.length}`;
+                    counter.style.display = 'block';
+                }
+            } else {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+                if (counter) counter.style.display = 'none';
+            }
+        }
+
+        function nextPosterImage() {
+            if (currentPosterImages.length <= 1) return;
+            currentPosterIndex = (currentPosterIndex + 1) % currentPosterImages.length;
+            updatePosterModalView();
+        }
+
+        function prevPosterImage() {
+            if (currentPosterImages.length <= 1) return;
+            currentPosterIndex = (currentPosterIndex - 1 + currentPosterImages.length) % currentPosterImages.length;
+            updatePosterModalView();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const pModal = document.getElementById('posterModal');
+            if (pModal) {
+                pModal.addEventListener('touchstart', e => {
+                    posterTouchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+
+                pModal.addEventListener('touchend', e => {
+                    posterTouchEndX = e.changedTouches[0].screenX;
+                    if (currentPosterImages.length <= 1) return;
+                    if (posterTouchEndX < posterTouchStartX - 40) nextPosterImage();
+                    if (posterTouchEndX > posterTouchStartX + 40) prevPosterImage();
+                }, { passive: true });
+            }
+        });
+
+        document.addEventListener('keydown', e => {
+            const modal = document.getElementById('posterModal');
+            if (modal && modal.style.display === 'flex') {
+                if (e.key === 'ArrowRight') nextPosterImage();
+                if (e.key === 'ArrowLeft') prevPosterImage();
+                if (e.key === 'Escape') closePosterModal();
+            }
+        });
+    </script>
+
+    <script>
+        function openInstagramModal(e) {
+            if (e) e.preventDefault();
+            document.getElementById("instagramModal").style.display = "flex";
+        }
+
+        function closeInstagramModal() {
+            document.getElementById("instagramModal").style.display = "none";
+        }
+    </script>
+
+    <script>
+        function sendWhatsApp() {
+            const form = document.getElementById('contactForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            const name = form.fullname ? form.fullname.value.trim() : '';
+            const email = form.email ? form.email.value.trim() : '';
+            const message = form.message ? form.message.value.trim() : '';
+
+            let text = `Hello, I want to contact you.%0AName: ${name}%0AEmail: ${email}`;
+            if (message) text += `%0AMessage: ${message}`;
+
+            const phone = '919497440438';
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        }
+
+        function sendEmail(e) {
+            if (e) e.preventDefault();
+            const form = document.getElementById('contactForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            const name = form.fullname ? form.fullname.value.trim() : '';
+            const email = form.email ? form.email.value.trim() : '';
+            const message = form.message ? form.message.value.trim() : '';
+
+            let subject = encodeURIComponent(`Portfolio Contact from ${name || 'Visitor'}`);
+            let body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+
+            window.location.href = `mailto:shibiliaicreator@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        function closePopup() {
+            document.getElementById("successPopup").style.display = "none";
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+
+        // Show popup if URL contains ?success=true
+        window.addEventListener('load', function () {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('success') === 'true') {
+                document.getElementById("successPopup").style.display = "flex";
+            }
+        });
+    </script>
+    <script>
+        const roles = [
+            "Web Developer",
+            "Front-End Developer",
+            "UI UX Designer",
+            "Video Editor",
+            "Content Creator",
+            "Social Media Specialist"
+        ];
+
+        let index = 0;
+        let charIndex = 0;
+        let typingSpeed = 100;
+        let deletingSpeed = 50;
+        let delayBetweenWords = 1000;
+
+        const typingElement = document.getElementById("typingText");
+
+        function typeEffect() {
+            const currentWord = roles[index];
+
+            if (charIndex < currentWord.length) {
+                typingElement.textContent += currentWord.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeEffect, typingSpeed);
+            } else {
+                setTimeout(deleteEffect, delayBetweenWords);
+            }
+        }
+
+        function deleteEffect() {
+            const currentWord = roles[index];
+
+            if (charIndex > 0) {
+                typingElement.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(deleteEffect, deletingSpeed);
+            } else {
+                index = (index + 1) % roles.length;
+                setTimeout(typeEffect, typingSpeed);
+            }
+        }
+
+        typeEffect();
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            setTimeout(() => {
+                document.getElementById("preloader").style.opacity = "0";
+                document.getElementById("preloader").style.pointerEvents = "none";
+            }, 800); // Hide after 0.5 sec
+        });
+    </script>
+
+    <!-- Prevent Right Click, Inspect Element, View Source & Copying -->
+    <script>
+        // 1. Disable Right Click (Context Menu)
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
+
+        // 2. Disable Inspect Element & View Source Keyboard Shortcuts
+        document.addEventListener('keydown', function (e) {
+            // Disable F12 key
+            if (e.key === 'F12' || e.keyCode === 123) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Disable Ctrl+Shift+I (Inspect), Ctrl+Shift+J (Console), Ctrl+Shift+C (Element Picker)
+            if (e.ctrlKey && e.shiftKey && (['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key))) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Disable Ctrl+U (View Source)
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Disable Ctrl+S (Save Page), Ctrl+C (Copy), Ctrl+A (Select All), Ctrl+P (Print)
+            if (e.ctrlKey && (['s', 'S', 'c', 'C', 'a', 'A', 'p', 'P'].includes(e.key))) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // 3. Disable image dragging & text selection
+        document.addEventListener('dragstart', function (e) {
+            e.preventDefault();
+        });
+        document.addEventListener('selectstart', function (e) {
+            e.preventDefault();
+        });
+
+        // 4. ANTI-DEBUGGING FREEZE LOOP: If anyone opens DevTools via browser menu, DevTools freezes instantly!
+        setInterval(function () {
+            (function () {
+                return false;
+            })['constructor']('debugger')['call']('action');
+        }, 50);
+    </script>
+</body>
+
+</html>
